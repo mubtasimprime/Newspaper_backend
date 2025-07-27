@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "blood-donation-33d30",
+  "private_key_id": "9f5a3204c3a7734c1b3fc78f9d5dbae7659292a3",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCPDYLZ1DlHrZxi\n8UVjYc2HxZKKKq+3pVqzzO6NQnBDzXoUcn5Nt+xtxUv7drZFr6DB/gRWHL7qIuTX\n9CVpayHD26LD9ntoXEov57JLzyya+S6tpVgmCdOQIeyqF0CI36zahKUc047HE+KW\n6F+eXSYZwjx2fsjOLKEk4hAGdlhlfGVGQXWgMkUkxRx500t7HICIhlggDT18COaX\njrmVdfe/VKVICAq4iC76ZjQKXK4R7HPWMyVPBrCr7WgAxuv9s2+jG4ZooplbA5JD\n12NvjsONpiPLosHnGMuX4lv6ZMN1deuztMZYn/Y5xnyKu1n2rNomzwVcmBwU+IBJ\nr4iWkNKJAgMBAAECggEACAQFjD+mSwQpImkrDm/NRLmXJbtRF80B6VfHGS67HC2A\nFPO6bI/tBVScFpXXDk4SR7R8WTfoobV9VbV2QDMy0+bzdqAR163uMUN+G93avb9P\nNIcyioUb7/Rarsg5Q0InTSJIHzaihjiwxmx0aSsGhsR5v1kI1vasu+SX6cjJWLxb\nfSNxv9dIYMvrJw7J/K1wSuBbdo4zDo2G/AdvAgKt/zoGHBw4Hud1sWgN5SSJrkxz\nT/5WbwvX0kwQ7po871gNBvoeSREg0J1JXbRmS4jR7lc07BNJHGDim/5Mb6/SFhJ9\nXWcuS32OQJ5XIZEOzQVsEZUA6WSgHzrlwkQIeDiItQKBgQDAAFPQ3uqKND0MeTdm\n7MP37Dpzqzma+3GV5x9cNCFNZqZLdzBXb+FQQHpIG7aW/QKa+gyVjtC5WcO7GgAB\nw1zYRl8RVyBJ2zg0IuCjkVMa2wr42iyVnHIwcLogKK1Yf4LMGcBEyByYtRYvWZDd\nvZUYlDX+/tPZuUXTKFzGT0aKVQKBgQC+vFs0L17k6wnVwnb6JtQimZE2++rS2PH5\nHAqPAGr9fAqBDeehf6YmEYPSDinOUFD+6MIPLNH9p6wkldRZbicXa9qAl8NTQ6A3\noYMClky0uq7gv/yHrDIVUHfMJDzT3gz0xVSJvmTiXCCSobhksJBMpdnFNc03Vhoq\nIUAqC2hDZQKBgAvseUgRb/NhRyFNLdmgfpMZApBIY+1yDB3JGrN5MVBDPbSWFFR5\nyD5Zor5zqiU6VT0Wpk1rbx7zqiomdTWm0k9EH4dOJ90uVhE20UiXL9gNHmNR+U7Z\nRmYnugdhP1KtqIvQVZZv7wa0yEnsgAilS2sZWTkazkFJNkLk0M4oAjN5AoGACRnF\npETKW1PXoUppEOB/aLM5GY2Fk8/kI8Wxv0b+099yRNwb/Dmx/MkDKCei2QQ+CRuj\n/sNdtaOldA1uF2JJHTX5M/+Jw1RLtbvQG3R+bnUl2PVwIC0YKqovPR9Rg65podg0\ng2oBOEe7CiQLP0qpZ+7V6DH7+7LxBqeVfywSKn0CgYB9ehb84ZzxSveN37aFg1ew\nqT548Pd6FmO79mEUZ2oQAhrjL4QvXASw3l/DfSsOVTveKxxzx4zL9ps9LFqZaz2O\nwU8BDHe87EC3t7GXt6xizUtV+hPMx2Hm9Hz7xVGmhId29d7GA5fyjmBlYDJYcz2g\nTW7jrzj9/GoHHVeTnnO5+A==\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@blood-donation-33d30.iam.gserviceaccount.com",
+  "client_id": "112462151782227752487",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40blood-donation-33d30.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
