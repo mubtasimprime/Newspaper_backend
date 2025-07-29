@@ -1,18 +1,15 @@
-const { MongoClient, ServerApiVersion } = require("mongodb");
 const express = require("express");
+const cors = require("cors");
+const { MongoClient, ServerApiVersion } = require("mongodb");
+require("dotenv").config();
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
 
-// firebaseAdmin.js
-const admin = require("firebase-admin");
-const serviceAccount = require("./blood-donation.json");
+//middleware
+app.use(cors());
+app.use(express.json());
 
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount),
-});
-module.exports = admin;
-
-const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@cluster0.evlryj7.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
+const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASSWORD}@cluster0.evlryj7.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
 
 // Create a MongoClient with a MongoClientOptions object to set the Stable API version
 const client = new MongoClient(uri, {
@@ -23,31 +20,23 @@ const client = new MongoClient(uri, {
   },
 });
 
-// verifyToken.js
-const admin = require("./firebaseAdmin");
-
-const verifyToken = async (req, res, next) => {
-  const authHeader = req.headers.authorization;
-
-  if (!authHeader || !authHeader.startsWith("Bearer ")) {
-    return res.status(401).json({ error: "Unauthorized" });
-  }
-
-  const token = authHeader.split(" ")[1];
-
-  try {
-    const decodedUser = await admin.auth().verifyIdToken(token);
-    req.user = decodedUser;
-    next();
-  } catch (error) {
-    res.status(403).json({ error: "Forbidden: Invalid token" });
-  }
-};
-
-module.exports = verifyToken;
-
 async function run() {
   try {
+    const userCollection = client.db("bloodDonation").collection("users");
+
+    app.post("/user", async (req, res) => {
+      const userData = req.body;
+
+      const find_result = await userCollection.findOne({
+        email: userData.email,
+      });
+      if (find_result) {
+        req.send({ msg: "user already exist" });
+      }
+      const result = await userCollection.insertOne(userData);
+      res.send(result);
+    });
+
     console.log(
       "Pinged your deployment. You successfully connected to MongoDB!"
     );
