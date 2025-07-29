@@ -3,9 +3,7 @@ const cors = require("cors");
 const { MongoClient, ServerApiVersion } = require("mongodb");
 require("dotenv").config();
 const app = express();
-const admin = require("firebase-admin");
 const port = process.env.PORT || 5000;
-var serviceAccount = require("./blood-donation.json");
 //middleware
 app.use(cors());
 app.use(express.json());
@@ -20,32 +18,6 @@ const client = new MongoClient(uri, {
     deprecationErrors: true,
   },
 });
-
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount),
-});
-
-const verifyFirebaseToken = async (req, res, next) => {
-  const authHeader = req.headers.authorization;
-
-  if (!authHeader) {
-    return res
-      .status(401)
-      .json({ message: "Unauthorized: Not token Provided" });
-  }
-
-  const idToken = authHeader.split(" ")[1];
-
-  try {
-    const decodedToken = await admin.auth().verifyIdToken(idToken);
-    req.user = decodedToken;
-    next();
-  } catch (error) {
-    return res
-      .status(401)
-      .json({ message: "Unauthorized: Not token Provided" });
-  }
-};
 
 async function run() {
   try {
@@ -75,18 +47,14 @@ async function run() {
       res.send({ msg: "ok", role: user.role, status: "active" });
     });
 
-    // app.get(
-    //   "/get-users",
-    //   verifyFirebaseToken,
-    //   verifyAdmin,
-    //   async (req, res) => {
-    //     const users = await userCollection
-    //       .find({ email: { $ne: req.firebaseUser.email } })
-    //       .toArray();
-    //     res.send(users);
-    //   }
-    // );
+    app.get("/get-users", async (req, res) => {
+      const currentEmail = req.query.email;
 
+      if (!currentEmail)
+        return res.status(400).send({ msg: "Email is required" });
+      const users = await userCollection.find().toArray();
+      res.send(users);
+    });
     console.log(
       "Pinged your deployment. You successfully connected to MongoDB!"
     );
