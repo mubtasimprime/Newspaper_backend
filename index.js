@@ -21,40 +21,48 @@ const client = new MongoClient(uri, {
 
 async function run() {
   try {
-    const userCollection = client.db("bloodDonation").collection("users");
+    const userCollection = client.db("news_portal").collection("users");
+    const publisherCollection = client
+      .db("news_portal")
+      .collection("publisher");
 
+    // Register Add User
     app.post("/add-user", async (req, res) => {
-      const userData = req.body;
-
-      const find_result = await userCollection.findOne({
-        email: userData.email,
-      });
-
-      if (find_result) {
-        res.send({ msg: "user already exists" });
-        return;
-      } else {
-        const result = await userCollection.insertOne(userData);
-        res.send(result);
-      }
+      const newUser = req.body;
+      const result = await userCollection.insertOne(newUser);
+      res.send(result);
     });
 
-    app.get("/get-user-role", async (req, res) => {
+    // Checking the email exist or not
+    app.get("/users/:email", async (req, res) => {
+      const user = await userCollection.findOne({ email: req.params.email });
+      res.send(user); // null if not found
+    });
+
+    // user-Role check
+    app.get("/user-role", async (req, res) => {
       const email = req.query.email;
-      if (!email) return res.status(400).send({ msg: "Email is required" });
+      if (!email) return res.status(400).json({ message: "Email is required" });
+
       const user = await userCollection.findOne({ email });
-      if (!user) return res.status(404).send({ msg: "User not found" });
-      res.send({ msg: "ok", role: user.role, status: "active" });
+
+      if (!user) return res.status(404).json({ message: "User not found" });
+      res.send({ role: user.role });
     });
 
-    app.get("/get-users", async (req, res) => {
-      const currentEmail = req.query.email;
-
-      if (!currentEmail)
-        return res.status(400).send({ msg: "Email is required" });
-      const users = await userCollection.find().toArray();
-      res.send(users);
+    // Admin Publisher
+    app.post("/publishers", async (req, res) => {
+      const publisher = req.body;
+      const result = await publisherCollection.insertOne(publisher);
+      res.send(result);
     });
+
+    // Get publisher
+    app.get("/publishers", async (req, res) => {
+      const result = await publisherCollection.find().toArray();
+      res.send(result);
+    });
+
     console.log(
       "Pinged your deployment. You successfully connected to MongoDB!"
     );
