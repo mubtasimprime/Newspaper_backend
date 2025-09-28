@@ -22,6 +22,7 @@ const client = new MongoClient(uri, {
 async function run() {
   try {
     const userCollection = client.db("news_portal").collection("users");
+    const articleCollection = client.db("news_portal").collection("articles");
     const publisherCollection = client
       .db("news_portal")
       .collection("publisher");
@@ -50,6 +51,16 @@ async function run() {
       res.send({ role: user.role });
     });
 
+    // Add article API
+    app.post("/articles", async (req, res) => {
+      const newArticle = req.body;
+      const result = await articleCollection.insertOne(newArticle);
+      res.send();
+    });
+
+
+
+    
     // Admin Publisher
     app.post("/publishers", async (req, res) => {
       const publisher = req.body;
