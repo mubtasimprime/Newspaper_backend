@@ -34,10 +34,25 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/all-users", async (req, res) => {
+      const result = await userCollection.find().toArray();
+      res.send(result);
+    });
+
     // Checking the email exist or not
     app.get("/users/:email", async (req, res) => {
       const user = await userCollection.findOne({ email: req.params.email });
       res.send(user); // null if not found
+    });
+
+    app.patch("/users/role/:id", async (req, res) => {
+      const id = req.params.id;
+      const { role } = req.body;
+      const result = await userCollection.updateOne(
+        { _id: new ObjectId(id) },
+        { $set: { role } }
+      );
+      res.send(result);
     });
 
     // user-Role check
