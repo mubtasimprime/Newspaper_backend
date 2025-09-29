@@ -70,12 +70,15 @@ async function run() {
     app.post("/articles", async (req, res) => {
       const newArticle = req.body;
       const result = await articleCollection.insertOne(newArticle);
-      res.send();
+      res.send(result);
     });
 
     // All articles
     app.get("/articles", async (req, res) => {
-      const result = articleCollection.find().sort({ createdAt: -1 }).toArray();
+      const result = await articleCollection
+        .find()
+        .sort({ createdAt: -1 })
+        .toArray();
       res.send(result);
     });
 
@@ -87,6 +90,57 @@ async function run() {
       });
       res.send(result);
     });
+
+    // Approve
+    app.patch("/articles/:id/approve", async (req, res) => {
+      const { id } = req.params;
+      const result = await articleCollection.updateOne(
+        { _id: new ObjectId(id) },
+        { $set: { status: "approved", declineReason: "" } }
+      );
+      res.send(result);
+    });
+
+    // Decline Reason
+    app.patch("/articles/:id/decline", async (req, res) => {
+      const { id } = req.params;
+      const { reason } = req.body;
+      const result = await articleCollection.updateOne(
+        { _id: new ObjectId(id) },
+        { $set: { status: "declined", declineReason: reason } }
+      );
+      res.send(result);
+    });
+
+    // Make premium
+    app.patch("/articles/:id/premium", async (req, res) => {
+      const { id } = req.params;
+      const result = await articleCollection.updateOne(
+        { _id: new ObjectId(id) },
+        { $set: { isPremium: true } }
+      );
+      res.send(result);
+    });
+
+    // Delete Article
+    app.delete("/articles/:id", async (req, res) => {
+      const { id } = req.params;
+      const result = await articleCollection.deleteOne({
+        _id: new ObjectId(id),
+      });
+      res.send(result);
+    });
+
+    // Approved articles or public articles
+    app.get("/public-articles", async (req, res) => {
+      const result = await articleCollection
+        .find({ status: "approved" })
+        .sort({ createdAt: -1 })
+        .toArray();
+      res.send(result);
+    });
+
+    // Premium Articles
 
     // Admin Publisher
     app.post("/publishers", async (req, res) => {
