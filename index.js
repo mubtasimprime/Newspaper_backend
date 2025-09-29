@@ -42,12 +42,39 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/get-user", async (req, res) => {
+      const { email } = req.query;
+      const user = await userCollection.findOne({ email });
+      res.json(user);
+    });
+
     // Checking the email exist or not
     app.get("/users/:email", async (req, res) => {
       const user = await userCollection.findOne({ email: req.params.email });
       res.send(user); // null if not found
     });
 
+    // Update user name and photo
+    app.put("/update-profile", async (req, res) => {
+      const { email, displayName, photoURL } = req.body;
+
+      // Build the update object only with allowed fields
+      const updateDoc = {};
+      if (displayName) updateDoc.name = displayName;
+      if (photoURL) updateDoc.photoURL = photoURL;
+
+      const result = await userCollection.updateOne(
+        { email },
+        { $set: updateDoc }
+      );
+
+      if (result.matchedCount === 0) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      res.json({ message: "Profile updated successfully" });
+    });
+
+    // User role set
     app.patch("/users/role/:id", async (req, res) => {
       const id = req.params.id;
       const { role } = req.body;
