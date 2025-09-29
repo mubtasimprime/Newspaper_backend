@@ -96,7 +96,7 @@ async function run() {
       const { id } = req.params;
       const result = await articleCollection.updateOne(
         { _id: new ObjectId(id) },
-        { $set: { status: "approved", declineReason: "" } }
+        { $set: { status: "approved", declineReason: "", isPremium: false } }
       );
       res.send(result);
     });
