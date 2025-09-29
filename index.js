@@ -26,6 +26,9 @@ async function run() {
     const publisherCollection = client
       .db("news_portal")
       .collection("publisher");
+    const subscriptionCollection = client
+      .db("news_portal")
+      .collection("subscriptions");
 
     // Register Add User
     app.post("/add-user", async (req, res) => {
@@ -153,6 +156,55 @@ async function run() {
     app.get("/publishers", async (req, res) => {
       const result = await publisherCollection.find().toArray();
       res.send(result);
+    });
+
+    // Subscription API
+    app.post("/subscriptions", async (req, res) => {
+      const { email, period, price } = req.body;
+
+      const start = new Date();
+      const end = new Date(start);
+
+      // simple expiry calculation
+      if (period === "1 minute") end.setMinutes(start.getMinutes() + 1);
+      else if (period === "5 days") end.setDate(start.getDate() + 5);
+      else if (period === "10 days") end.setDate(start.getDate() + 10);
+
+      const doc = { email, period, price, start, end };
+      const result = await subscriptionCollection.insertOne(doc);
+
+      // optionally mark user as premium
+      await userCollection.updateOne(
+        { email },
+        { $set: { premium: true, premiumEnd: end } }
+      );
+
+      res.send(result);
+    });
+
+    // Subscription User
+    app.get("/subscriptions/:email", async (req, res) => {
+      const email = req.params.email;
+      const subscription = await subscriptionCollection.findOne({ email });
+      const user = await userCollection.findOne({ email });
+      if (!subscription || !user)
+        return res.status(404).send({ message: "Not found" });
+      const now = new Date();
+
+      // If premium has expired, update the user
+      if (user.premium && user.premiumEnd && now > new Date(user.premiumEnd)) {
+        await userCollection.updateOne(
+          { email },
+          { $set: { premium: false, premiumEnd: null } }
+        );
+
+        return res.send({
+          subscription,
+          premium: false,
+          message: "Subscription expired",
+        });
+      }
+      res.send({ subscription, premium: user.premium });
     });
 
     console.log(
