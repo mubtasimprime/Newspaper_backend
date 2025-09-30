@@ -163,15 +163,53 @@ async function run() {
 
     // Approved articles or public articles
     app.get("/public-articles", async (req, res) => {
+      const { publisher, tags, search } = req.query;
+
+      const query = { status: "approved" };
+      if (publisher) {
+        query.publisher = publisher;
+      }
+      // Filter by tags if provided (tags can be comma-separated)
+      if (tags) {
+        const tagsArray = tags.split(",");
+        query.tags = { $in: tagsArray };
+      }
+
+      // Search by title if provided
+      if (search) {
+        query.title = { $regex: search, $options: "i" };
+      }
+
+      const articles = await articleCollection
+        .find(query)
+        .sort({ createdAt: -1 })
+        .toArray();
+
+      res.send(articles);
+    });
+
+    // Get single approved article
+    app.get("/public-articles/:id", async (req, res) => {
+      const id = req.params.id;
+
+      const article = await articleCollection.findOneAndUpdate(
+        { _id: new ObjectId(id), status: "approved" },
+        { $inc: { viewCount: 1 } },
+        { returnDocument: "after" }
+      );
+
+      res.send(article);
+    });
+
+    // Premium Articles
+    app.get("/premium-articles", async (req, res) => {
       const result = await articleCollection
-        .find({ status: "approved" })
+        .find({ status: "approved", isPremium: true })
         .sort({ createdAt: -1 })
         .toArray();
       res.send(result);
     });
-
-    // Premium Articles
-
+ 
     // Admin Publisher
     app.post("/publishers", async (req, res) => {
       const publisher = req.body;
