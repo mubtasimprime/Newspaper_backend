@@ -121,6 +121,28 @@ async function run() {
       res.send(result);
     });
 
+    // Update article (only title, description, tags, publisher)
+    app.put("/articles/:id", async (req, res) => {
+      const id = req.params.id;
+      const { title, description, tags, publisher } = req.body;
+      const result = await articleCollection.updateOne(
+        { _id: new ObjectId(id) },
+        { $set: { title, description, tags, publisher } }
+      );
+      res.send(result);
+    });
+
+    // Delete article
+    app.delete("/articles/:id", async (req, res) => {
+      const id = req.params.id;
+      const result = await articleCollection.deleteOne({
+        _id: new ObjectId(id),
+      });
+      if (result.deletedCount === 0)
+        return res.status(404).send({ message: "Article not found" });
+      res.send({ message: "Article deleted successfully" });
+    });
+
     // Approve
     app.patch("/articles/:id/approve", async (req, res) => {
       const { id } = req.params;
@@ -209,7 +231,7 @@ async function run() {
         .toArray();
       res.send(result);
     });
- 
+
     // Admin Publisher
     app.post("/publishers", async (req, res) => {
       const publisher = req.body;
@@ -232,6 +254,7 @@ async function run() {
 
       // simple expiry calculation
       if (period === "1 minute") end.setMinutes(start.getMinutes() + 1);
+      else if (period === "2 minute") end.setMinutes(start.getMinutes() + 2);
       else if (period === "5 days") end.setDate(start.getDate() + 5);
       else if (period === "10 days") end.setDate(start.getDate() + 10);
 
